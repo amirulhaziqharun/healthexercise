@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A calming grounding and relaxation session." />
+  <title>Grounding &amp; Relaxation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12c3 0 3-5 6-5s3 9 6 9 3-8 6-8 3 4 4 4" />
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-brand-title">Grounding &amp; Relax</div>
+        <div class="sidebar-brand-sub">Wellness exercises</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <button type="button" class="nav-item" onclick="goHome()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V21h14V9.5" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" onclick="startGrounding(1)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9M3.6 7h16.8M3.6 17h16.8" />
+        </svg>
+        <span>Pattern Grounding</span>
+      </button>
+      <button type="button" class="nav-item" onclick="startBoxBreathing()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M12 3v18M3 12h18" />
+        </svg>
+        <span>Box Breathing</span>
+      </button>
+      <button type="button" class="nav-item" onclick="startPMR()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="7" r="1.6" />
+          <circle cx="15" cy="7" r="1.6" />
+          <path d="M4 18c2-2 3-4 3-7 0-3 3-4 5-4s5 1 5 4c0 3 1 5 3 7" />
+        </svg>
+        <span>PMR</span>
+      </button>
+    </nav>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+  <!-- Mobile menu toggle -->
+  <button type="button" class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+
+  <main class="content">
+
+    <!-- Home -->
+    <section class="screen active" id="screen-home" aria-label="Home">
+      <div class="screen-inner">
+        <div class="home-hero">
+          <h1 class="home-title">Grounding &amp; Relaxation</h1>
+          <p class="home-subtitle">Choose a practice to calm your mind and reconnect with the present.</p>
+        </div>
+        <div class="module-list">
+          <button type="button" class="module-card" onclick="startGrounding(1)">
+            <span class="module-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9M3.6 7h16.8M3.6 17h16.8" />
+              </svg>
+            </span>
+            <span class="module-body">
+              <span class="module-title">Pattern Grounding</span>
+              <span class="module-desc">Observe shapes, colors, and textures around you to anchor in the present.</span>
+              <span class="module-meta">15 min &middot; 5 levels</span>
+            </span>
+            <span class="module-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button type="button" class="module-card" onclick="startBoxBreathing()">
+            <span class="module-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M12 3v18M3 12h18" />
+              </svg>
+            </span>
+            <span class="module-body">
+              <span class="module-title">Box Breathing</span>
+              <span class="module-desc">A 4-4-4 breathing rhythm guided by a gentle animated square.</span>
+              <span class="module-meta">1 min &middot; 5 cycles</span>
+            </span>
+            <span class="module-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button type="button" class="module-card" onclick="startPMR()">
+            <span class="module-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="7" r="1.6" />
+                <circle cx="15" cy="7" r="1.6" />
+                <path d="M4 18c2-2 3-4 3-7 0-3 3-4 5-4s5 1 5 4c0 3 1 5 3 7" />
+              </svg>
+            </span>
+            <span class="module-body">
+              <span class="module-title">Progressive Muscle Relaxation</span>
+              <span class="module-desc">Release tension from your body, one muscle group at a time.</span>
+              <span class="module-meta">About 1 min &middot; 4 exercises</span>
+            </span>
+            <span class="module-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pattern Grounding -->
+    <section class="screen" id="screen-grounding" aria-label="Pattern Grounding" hidden>
+      <div class="screen-inner">
+        <div class="screen-top">
+          <div class="progress-meta" id="grounding-progress-meta">Level 1 of 5</div>
+          <div class="progress-track"><div class="progress-fill" id="grounding-progress-fill"></div></div>
+        </div>
+        <div class="screen-content grounding-content">
+          <div class="exercise-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9M3.6 7h16.8M3.6 17h16.8" />
+            </svg>
+          </div>
+          <h2 class="screen-title" id="grounding-title">Level 1</h2>
+          <p class="screen-subtitle" id="grounding-instruction">Find and observe patterns around you.</p>
+          <div class="grounding-prompt" id="grounding-prompt">Tap all the 🍃 leaves</div>
+          <div class="grounding-grid" id="grounding-grid"></div>
+          <div class="grounding-found" id="grounding-found">Found 0 of 4</div>
+          <div class="grounding-message" id="grounding-message"></div>
+        </div>
+        <div class="timer-block">
+          <button type="button" class="skip-btn" onclick="skipGrounding()">Skip level</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Box Breathing -->
+    <section class="screen" id="screen-breathing" aria-label="Box Breathing" hidden>
+      <div class="screen-inner">
+        <div class="screen-top">
+          <div class="progress-meta" id="breathing-progress-meta">Cycle 1 of 5</div>
+          <div class="progress-track"><div class="progress-fill" id="breathing-progress-fill"></div></div>
+        </div>
+        <div class="screen-content breathing-content">
+          <div class="breath-stage" id="breath-stage">Breathe In</div>
+          <div class="breath-scene">
+            <div class="breath-square" id="breath-square"></div>
+          </div>
+          <div class="breath-timer" id="breath-timer">4</div>
+        </div>
+        <div class="timer-block">
+          <button type="button" class="skip-btn" onclick="skipTimer()">Skip phase</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progressive Muscle Relaxation -->
+    <section class="screen" id="screen-pmr" aria-label="Progressive Muscle Relaxation" hidden>
+      <div class="screen-inner">
+        <div class="screen-top">
+          <div class="progress-meta" id="pmr-progress-meta">Exercise 1 of 4</div>
+          <div class="progress-track"><div class="progress-fill" id="pmr-progress-fill"></div></div>
+        </div>
+        <div class="screen-content">
+          <div class="exercise-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="7" r="1.6" />
+              <circle cx="15" cy="7" r="1.6" />
+              <path d="M4 18c2-2 3-4 3-7 0-3 3-4 5-4s5 1 5 4c0 3 1 5 3 7" />
+            </svg>
+          </div>
+          <h2 class="screen-title" id="pmr-title">Clench both hands tightly</h2>
+          <p class="screen-subtitle" id="pmr-subtitle">Hold for 5 seconds.</p>
+          <div class="pmr-phase" id="pmr-phase">Hold</div>
+        </div>
+        <div class="timer-block">
+          <div class="countdown" id="pmr-countdown">05</div>
+          <div class="countdown-bar"><div class="countdown-fill" id="pmr-countdown-fill"></div></div>
+          <button type="button" class="skip-btn" onclick="skipTimer()">Skip step</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emotion Check-in -->
+    <section class="screen" id="screen-emotion" aria-label="Emotion Check-in" hidden>
+      <div class="screen-inner">
+        <div class="screen-top">
+          <div class="progress-meta" id="emotion-progress-meta">Emotion Check-in</div>
+          <div class="progress-track"><div class="progress-fill" id="emotion-progress-fill" style="width:100%"></div></div>
+        </div>
+        <div class="screen-content">
+          <h2 class="screen-title">How are you feeling now?</h2>
+          <p class="screen-subtitle">Select the emotion that best matches how you feel.</p>
+          <div class="emotion-grid" id="emotion-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion -->
+    <section class="screen" id="screen-completion" aria-label="Completed" hidden>
+      <div class="screen-inner">
+        <div class="finish-icon">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        <h2 class="screen-title">Thank you.</h2>
+        <p class="screen-subtitle" id="completion-text">You have completed today's grounding exercise.</p>
+        <p class="screen-subtitle finish-reminder">Remember to be kind to yourself.</p>
+        <button type="button" class="btn btn-primary" onclick="finishSession()">Finish</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Music control -->
+  <div class="music-control" id="music-control">
+    <div class="music-panel" id="music-panel">
+      <button type="button" class="music-mute-btn" onclick="toggleMute()" aria-label="Toggle mute">
+        <svg id="panel-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+        </svg>
+        <svg id="panel-icon-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4z" />
+          <path d="m16 9 6 6M22 9l-6 6" />
+        </svg>
+        <span id="music-mute-label">Mute</span>
+      </button>
+      <div class="music-volume">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        </svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5" oninput="setVolume(this.value)" aria-label="Music volume" />
+      </div>
+    </div>
+    <button type="button" class="music-btn" onclick="toggleMusicPanel()" aria-label="Music controls">
+      <svg id="music-icon-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <svg id="music-icon-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+        <path d="m3 3 18 18" />
+      </svg>
+    </button>
+  </div>
+
+  <audio id="bg-music" src="assets/song.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
